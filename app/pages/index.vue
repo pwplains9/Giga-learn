@@ -1,5 +1,14 @@
 <template>
-  <div class="mx-auto min-h-dvh w-full max-w-3xl px-6 pb-32 pt-6">
+  <div class="home-drift" aria-hidden="true">
+    <span class="home-fireflies" />
+    <span class="drift-leaf leaf-a" />
+    <span class="drift-leaf leaf-b" />
+    <span class="drift-leaf leaf-c" />
+    <span class="drift-leaf leaf-d" />
+    <span class="drift-leaf leaf-e" />
+    <span class="drift-leaf leaf-f" />
+  </div>
+  <div class="relative z-10 mx-auto min-h-dvh w-full max-w-3xl px-6 pb-32 pt-6">
     <AppHeader />
 
     <section class="mt-8 flex flex-col gap-6 sm:story-frame sm:relative sm:block sm:min-h-80 sm:overflow-hidden">
@@ -25,7 +34,7 @@
     </h2>
     <div class="mt-4 grid gap-4 sm:grid-cols-2">
       <NuxtLink
-        v-for="(game, index) in games"
+        v-for="(game, index) in visibleGames"
         :key="game.id"
         :to="game.href"
         class="panel enter flex items-center gap-4 p-6"
@@ -57,9 +66,7 @@
 
 <script setup lang="ts">
 import { animalById } from '~/data/animals'
-import { games, levelLabel } from '~/data/games'
-
-useHead({ title: 'Зверушки — школа для 1–4 класса' })
+import { levelLabel, visibleGames } from '~/data/games'
 
 const { state } = useProgress()
 </script>

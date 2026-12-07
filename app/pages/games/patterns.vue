@@ -64,8 +64,6 @@ import { animalById, type AnimalId } from '~/data/animals'
 import { patternLevelNames } from '~/data/games'
 import { makePatternRound, type PatternQuestion } from '~/utils/questions'
 
-useHead({ title: 'Что дальше? — Зверушки' })
-
 const maxLevel = 4
 const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()

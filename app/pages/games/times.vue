@@ -57,8 +57,6 @@
 import { timesLevelNames } from '~/data/games'
 import { makeTimesRound, type ThinkQuestion } from '~/utils/questions'
 
-useHead({ title: 'Умножение — Зверушки' })
-
 const maxLevel = 4
 const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()

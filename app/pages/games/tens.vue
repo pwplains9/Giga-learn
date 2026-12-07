@@ -57,8 +57,6 @@
 import { tensLevelNames } from '~/data/games'
 import { makeTensRound, type ThinkQuestion } from '~/utils/questions'
 
-useHead({ title: 'Десятки — Зверушки' })
-
 const maxLevel = 4
 const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()

@@ -63,8 +63,6 @@ import { animalById } from '~/data/animals'
 import { letterLevelNames } from '~/data/games'
 import { makeLetterRound, type LetterQuestion } from '~/utils/questions'
 
-useHead({ title: 'Первая буква — Зверушки' })
-
 const maxLevel = 4
 const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()

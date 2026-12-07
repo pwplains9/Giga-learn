@@ -57,8 +57,6 @@
 import { divideLevelNames } from '~/data/games'
 import { makeDivideRound, type ThinkQuestion } from '~/utils/questions'
 
-useHead({ title: 'Деление — Зверушки' })
-
 const maxLevel = 4
 const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()

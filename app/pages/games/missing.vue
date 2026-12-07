@@ -63,8 +63,6 @@
 import { missingLevelNames } from '~/data/games'
 import { makeMissingRound, type MissingQuestion } from '~/utils/questions'
 
-useHead({ title: 'Какое число? — Зверушки' })
-
 const maxLevel = 4
 const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()

@@ -112,8 +112,6 @@ import { englishLevelNames } from '~/data/games'
 import type { EnglishMode } from '~/types/player'
 import { makeEnglishRound, type EnglishQuestion } from '~/utils/questions'
 
-useHead({ title: 'Зверята по-английски — Зверушки' })
-
 const maxLevel = 6
 const roundSize = 5
 const { markPlayed, markEnglishMode, answer, finishLevel, state } = useProgress()

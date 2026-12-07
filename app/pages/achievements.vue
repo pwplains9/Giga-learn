@@ -61,8 +61,6 @@
 <script setup lang="ts">
 import { achievements } from '~/data/achievements'
 
-useHead({ title: 'Награды — Зверушки' })
-
 const { state, resetProgress } = useProgress()
 const armed = ref(false)
 const unlockedCount = computed(() => state.value.unlocked.length)

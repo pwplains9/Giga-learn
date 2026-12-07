@@ -113,5 +113,26 @@ export function useSound() {
     window.speechSynthesis.speak(utterance)
   }
 
-  return { playCorrect, playWrong, playTap, playWin, speak }
+  function playPop() {
+    const ctx = audio()
+    if (!ctx) return
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    const start = ctx.currentTime
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(640, start)
+    osc.frequency.exponentialRampToValueAtTime(180, start + 0.12)
+    gain.gain.setValueAtTime(0.07, start)
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.14)
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+    osc.start(start)
+    osc.stop(start + 0.16)
+  }
+
+  function playNote(freq: number) {
+    voice(freq, 0, 0.42, 0.07, true)
+  }
+
+  return { playCorrect, playWrong, playTap, playWin, playPop, playNote, speak }
 }

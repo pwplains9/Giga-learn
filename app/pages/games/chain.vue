@@ -57,8 +57,6 @@
 import { chainLevelNames } from '~/data/games'
 import { makeChainRound, type ThinkQuestion } from '~/utils/questions'
 
-useHead({ title: 'Плюс и минус — Зверушки' })
-
 const maxLevel = 4
 const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()

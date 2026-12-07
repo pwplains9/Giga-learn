@@ -66,8 +66,6 @@
 import { mathLevelNames } from '~/data/games'
 import { makeMathRound, type MathQuestion } from '~/utils/questions'
 
-useHead({ title: 'Считаем яблоки — Зверушки' })
-
 const maxLevel = 5
 const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()

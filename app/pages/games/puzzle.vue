@@ -54,8 +54,6 @@
 import { puzzleLevelNames } from '~/data/games'
 import { makePuzzleRound, type ThinkQuestion } from '~/utils/questions'
 
-useHead({ title: 'Задачка — Зверушки' })
-
 const maxLevel = 4
 const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()

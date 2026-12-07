@@ -57,8 +57,6 @@
 import { parityLevelNames } from '~/data/games'
 import { makeParityRound, type ParityQuestion } from '~/utils/questions'
 
-useHead({ title: 'Чёт и нечёт — Зверушки' })
-
 const maxLevel = 4
 const roundSize = 5
 const choices = [

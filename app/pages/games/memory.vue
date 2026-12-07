@@ -57,8 +57,6 @@ import { animalById, animals, type AnimalId } from '~/data/animals'
 import { memoryLevelNames } from '~/data/games'
 import { shuffle } from '~/utils/random'
 
-useHead({ title: 'Найди пару — Зверушки' })
-
 interface MemoryCard {
   uid: string
   animalId: AnimalId

@@ -1,4 +1,4 @@
-export type GameId = 'math' | 'memory' | 'patterns' | 'english' | 'georgian' | 'more' | 'missing' | 'letters' | 'sizes' | 'stroll' | 'hundred' | 'tens' | 'parity' | 'chores' | 'order' | 'puzzle' | 'chain' | 'times' | 'divide' | 'meadow'
+export type GameId = 'math' | 'memory' | 'patterns' | 'english' | 'georgian' | 'more' | 'missing' | 'letters' | 'sizes' | 'stroll' | 'hundred' | 'tens' | 'parity' | 'chores' | 'order' | 'puzzle' | 'chain' | 'times' | 'divide' | 'meadow' | 'bubbles' | 'coloring' | 'stickers' | 'xylophone' | 'mosaic' | 'maze' | 'doodle' | 'outfit'
 export type EnglishMode = 'word' | 'picture'
 export type Tone = 'coral' | 'sky' | 'leaf' | 'sun' | 'lilac'
 
@@ -55,6 +55,14 @@ export function freshPlayer(): PlayerState {
       times: emptyStats(),
       divide: emptyStats(),
       meadow: emptyStats(),
+      bubbles: emptyStats(),
+      coloring: emptyStats(),
+      stickers: emptyStats(),
+      xylophone: emptyStats(),
+      mosaic: emptyStats(),
+      maze: emptyStats(),
+      doodle: emptyStats(),
+      outfit: emptyStats(),
     },
     unlocked: [],
     sound: true,

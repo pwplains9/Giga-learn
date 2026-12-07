@@ -63,8 +63,6 @@
 import { moreLevelNames } from '~/data/games'
 import { makeMoreRound, type MoreQuestion } from '~/utils/questions'
 
-useHead({ title: 'Где больше? — Зверушки' })
-
 const maxLevel = 3
 const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()

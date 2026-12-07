@@ -57,8 +57,6 @@
 import { hundredLevelNames } from '~/data/games'
 import { makeHundredRound, type ThinkQuestion } from '~/utils/questions'
 
-useHead({ title: 'До ста — Зверушки' })
-
 const maxLevel = 5
 const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()

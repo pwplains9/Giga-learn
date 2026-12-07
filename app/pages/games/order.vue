@@ -57,8 +57,6 @@
 import { orderLevelNames } from '~/data/games'
 import { makeOrderRound, type ThinkQuestion } from '~/utils/questions'
 
-useHead({ title: 'Порядок — Зверушки' })
-
 const maxLevel = 4
 const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()

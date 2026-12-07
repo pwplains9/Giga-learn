@@ -57,8 +57,6 @@ import { animalById, type AnimalId } from '~/data/animals'
 import { sizeLevelNames } from '~/data/games'
 import { makeSizeRound, type SizeQuestion } from '~/utils/questions'
 
-useHead({ title: 'Кто больше? — Зверушки' })
-
 const maxLevel = 3
 const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()

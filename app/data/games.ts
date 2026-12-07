@@ -9,6 +9,7 @@ export interface GameInfo {
   animal: string
   tone: Tone
   maxLevel: number
+  hidden?: boolean
 }
 
 export const games: GameInfo[] = [
@@ -212,7 +213,97 @@ export const games: GameInfo[] = [
     tone: 'leaf',
     maxLevel: 6,
   },
+  {
+    id: 'bubbles',
+    href: '/games/bubbles',
+    subject: 'Развлечение',
+    title: 'Пузыри',
+    hidden: true,
+    blurb: 'Лопай цветные пузыри',
+    animal: 'duck',
+    tone: 'sky',
+    maxLevel: 3,
+  },
+  {
+    id: 'coloring',
+    href: '/games/coloring',
+    subject: 'Развлечение',
+    title: 'Раскраска',
+    hidden: true,
+    blurb: 'Закрась картинку',
+    animal: 'fox',
+    tone: 'coral',
+    maxLevel: 3,
+  },
+  {
+    id: 'stickers',
+    href: '/games/stickers',
+    subject: 'Развлечение',
+    title: 'Наклейки',
+    hidden: true,
+    blurb: 'Укрась поляну',
+    animal: 'bunny',
+    tone: 'sun',
+    maxLevel: 3,
+  },
+  {
+    id: 'xylophone',
+    href: '/games/xylophone',
+    subject: 'Развлечение',
+    title: 'Ксилофон',
+    hidden: true,
+    blurb: 'Сыграй песенку',
+    animal: 'frog',
+    tone: 'lilac',
+    maxLevel: 3,
+  },
+  {
+    id: 'mosaic',
+    href: '/games/mosaic',
+    subject: 'Развлечение',
+    title: 'Пазл',
+    hidden: true,
+    blurb: 'Собери поляну',
+    animal: 'panda',
+    tone: 'leaf',
+    maxLevel: 3,
+  },
+  {
+    id: 'maze',
+    href: '/games/maze',
+    subject: 'Развлечение',
+    title: 'Лабиринт',
+    hidden: true,
+    blurb: 'Доведи Рики до цветка',
+    animal: 'deer',
+    tone: 'sun',
+    maxLevel: 3,
+  },
+  {
+    id: 'doodle',
+    href: '/games/doodle',
+    subject: 'Развлечение',
+    title: 'Рисовалка',
+    hidden: true,
+    blurb: 'Рисуй как хочется',
+    animal: 'hedgehog',
+    tone: 'coral',
+    maxLevel: 3,
+  },
+  {
+    id: 'outfit',
+    href: '/games/outfit',
+    subject: 'Развлечение',
+    title: 'Наряды',
+    hidden: true,
+    blurb: 'Одень Рики',
+    animal: 'raccoon',
+    tone: 'lilac',
+    maxLevel: 3,
+  },
 ]
+
+export const visibleGames = games.filter(game => !game.hidden)
 
 export const mathLevelNames = ['Сосчитай', 'Сложи', 'Больше яблок', 'Сколько осталось', 'До двадцати']
 export const memoryLevelNames = ['3 пары', '4 пары', '6 пар', '8 пар']
@@ -234,6 +325,14 @@ export const chainLevelNames = ['Три шага', 'Крупнее', 'Четыр
 export const timesLevelNames = ['До пяти', 'Вся таблица', 'Двузначные', 'Три множителя']
 export const divideLevelNames = ['До пяти', 'Вся таблица', 'Десятки', 'Крупные']
 export const meadowLevelNames = ['Половина', 'Минуты', 'Площадь', 'Ограда', 'Доля пирога', 'Дорога']
+export const bubbleLevelNames = ['Лёгкие', 'Больше', 'Рой']
+export const coloringLevelNames = ['Цветок', 'Рики', 'Бабочка']
+export const stickerLevelNames = ['Поляна', 'Друзья', 'Праздник']
+export const xylophoneLevelNames = ['Короткая', 'Песенка', 'Длинная']
+export const mosaicLevelNames = ['Четыре', 'Шесть', 'Девять']
+export const mazeLevelNames = ['Тропинка', 'Поворот', 'Заросли']
+export const doodleLevelNames = ['День', 'Трава', 'Небо']
+export const outfitLevelNames = ['Шапки', 'Очки', 'Праздник']
 
 export function levelLabel(bestLevel: number, maxLevel: number): string {
   if (bestLevel <= 0) return 'Уровень 1'

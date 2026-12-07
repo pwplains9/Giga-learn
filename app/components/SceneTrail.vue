@@ -71,8 +71,6 @@ const props = defineProps<{
   makeRound: (level: number, size: number) => SceneQuestion[]
 }>()
 
-useHead({ title: () => `${props.title} — Зверушки` })
-
 const roundSize = 5
 const maxLevel = computed(() => props.levelNames.length)
 const { markPlayed, answer, finishLevel, state } = useProgress()

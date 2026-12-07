@@ -6,8 +6,8 @@
         <h2 class="font-display text-[2rem] leading-none">
           {{ headline }}
         </h2>
-        <p class="mt-2 text-lg tabular-nums text-mute">
-          Верно {{ correct }} из {{ total }}
+        <p class="mt-2 text-lg text-mute" :class="note ? '' : 'tabular-nums'">
+          {{ note || `Верно ${correct} из ${total}` }}
         </p>
       </div>
     </div>
@@ -42,7 +42,10 @@ withDefaults(defineProps<{
   level: number
   maxLevel: number
   headline: string
-}>(), {})
+  note?: string
+}>(), {
+  note: '',
+})
 
 const emit = defineEmits<{
   again: []

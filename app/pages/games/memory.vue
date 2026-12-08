@@ -15,7 +15,7 @@
       :bonus="2"
       :level="level"
       :max-level="maxLevel"
-      headline="Пары нашлись"
+      headline="Все пары собраны"
       @again="startLevel(level)"
       @next="startLevel(level + 1)"
       @home="navigateTo('/')"
@@ -23,7 +23,7 @@
 
     <template v-else>
       <p class="mb-4 text-center text-2xl">
-        Нажми на две одинаковые
+        Найди двух одинаковых зверей
       </p>
       <div
         class="grid gap-3"
@@ -69,7 +69,7 @@ const maxLevel = 4
 const { markPlayed, answer, finishLevel, state } = useProgress()
 const sound = useSound()
 const { celebrate } = useCelebration()
-const { later, cancel } = useDelay()
+const { later, cancel, flush } = useDelay()
 
 const level = ref(1)
 const round = ref(0)
@@ -95,8 +95,20 @@ function startLevel(nextLevel: number) {
   phase.value = 'play'
 }
 
+function closeUnmatched() {
+  for (const item of deck.value) {
+    if (item.open && !item.matched) item.open = false
+  }
+  busy.value = false
+}
+
 function flip(card: MemoryCard) {
-  if (busy.value || card.matched || card.open || phase.value !== 'play') return
+  if (phase.value !== 'play' || card.matched) return
+  if (busy.value) {
+    if (!flush()) closeUnmatched()
+    return
+  }
+  if (card.open) return
   sound.playTap()
   card.open = true
   const opened = deck.value.filter(item => item.open && !item.matched)

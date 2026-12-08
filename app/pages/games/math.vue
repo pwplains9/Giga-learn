@@ -26,7 +26,7 @@
         <h2 class="font-display text-[2rem] leading-none">
           {{ current.prompt }}
         </h2>
-        <p class="mt-2 h-8 text-lg leading-8 text-mute">
+        <p class="mt-2 min-h-8 text-lg leading-8 text-mute">
           {{ current.hint }}
         </p>
         <div v-if="current.kind === 'add'" class="mt-4 flex items-center justify-center gap-4">
@@ -47,7 +47,7 @@
         <span v-if="picked !== null" :class="picked === current.answer ? 'text-accent' : 'text-danger'">{{ picked === current.answer ? 'Верно' : 'Почти' }}</span>
       </p>
 
-      <div class="grid grid-cols-3 gap-3" :class="picked !== null ? 'pointer-events-none' : ''">
+      <div class="grid grid-cols-3 gap-3">
         <PressButton
           v-for="option in current.options"
           :key="option"
@@ -71,7 +71,7 @@ const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()
 const sound = useSound()
 const { celebrate } = useCelebration()
-const { later, cancel } = useDelay()
+const { later, cancel, flush } = useDelay()
 
 const level = ref(1)
 const questions = ref<MathQuestion[]>([])
@@ -121,7 +121,11 @@ function startLevel(nextLevel: number) {
 }
 
 function choose(option: number) {
-  if (!current.value || picked.value !== null) return
+  if (!current.value) return
+  if (picked.value !== null) {
+    flush()
+    return
+  }
   picked.value = option
   const ok = option === current.value.answer
   if (ok) {

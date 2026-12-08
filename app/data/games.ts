@@ -88,7 +88,7 @@ export const games: GameInfo[] = [
     href: '/games/letters',
     subject: 'Русский',
     title: 'Первая буква',
-    blurb: 'С какой буквы имя',
+    blurb: 'С какой буквы слово',
     animal: 'bunny',
     tone: 'leaf',
     maxLevel: 4,
@@ -97,8 +97,8 @@ export const games: GameInfo[] = [
     id: 'sizes',
     href: '/games/sizes',
     subject: 'Логика',
-    title: 'Кто больше?',
-    blurb: 'Выбери крупного зверя',
+    title: 'Кто крупнее?',
+    blurb: 'Сравни двух зверей',
     animal: 'bear',
     tone: 'sky',
     maxLevel: 3,
@@ -305,12 +305,12 @@ export const games: GameInfo[] = [
 
 export const visibleGames = games.filter(game => !game.hidden)
 
-export const mathLevelNames = ['Сосчитай', 'Сложи', 'Больше яблок', 'Сколько осталось', 'До двадцати']
+export const mathLevelNames = ['Сосчитай', 'Сложи', 'До десяти', 'Сколько осталось', 'До двадцати']
 export const memoryLevelNames = ['3 пары', '4 пары', '6 пар', '8 пар']
 export const patternLevelNames = ['Через одного', 'Парами', 'Три друга', 'Хитрый ряд']
 export const englishLevelNames = ['Три слова', 'Новые звери', 'Больше слов', 'Все зверята', 'Новые друзья', 'Вся поляна']
 export const georgianLevelNames = ['Три слова', 'Новые звери', 'Больше слов', 'Все зверята', 'Новые друзья', 'Вся поляна']
-export const moreLevelNames = ['Сразу видно', 'Чуть ближе', 'Почти рядом']
+export const moreLevelNames = ['Большая разница', 'Маленькая разница', 'Почти поровну']
 export const missingLevelNames = ['По порядку', 'Подальше', 'Обратно', 'Через одно']
 export const letterLevelNames = ['Две буквы', 'Три буквы', 'Новые буквы', 'Все зверята']
 export const sizeLevelNames = ['Совсем разные', 'Похожий рост', 'Кто выше']

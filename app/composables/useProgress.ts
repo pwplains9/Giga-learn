@@ -60,7 +60,12 @@ export function useProgress() {
 
   function persist() {
     if (!import.meta.client) return
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(state.value))
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(state.value))
+    }
+    catch {
+      // A full or blocked storage must not stop the next question.
+    }
   }
 
   function enqueue(id: string) {
@@ -71,10 +76,15 @@ export function useProgress() {
 
   function syncAchievements() {
     for (const achievement of achievements) {
-      if (state.value.unlocked.includes(achievement.id)) continue
-      if (!achievement.test(state.value)) continue
-      state.value.unlocked = [...state.value.unlocked, achievement.id]
-      enqueue(achievement.id)
+      try {
+        if (state.value.unlocked.includes(achievement.id)) continue
+        if (!achievement.test(state.value)) continue
+        state.value.unlocked = [...state.value.unlocked, achievement.id]
+        enqueue(achievement.id)
+      }
+      catch {
+        // One broken badge must not stop the game.
+      }
     }
   }
 
@@ -107,9 +117,11 @@ export function useProgress() {
   }
 
   function answer(game: GameId, correct: boolean) {
+    const stats = state.value.stats[game]
+    if (!stats) return
     if (correct) {
       state.value.correctTotal += 1
-      state.value.stats[game].correct += 1
+      stats.correct += 1
       state.value.streak += 1
       state.value.bestStreak = Math.max(state.value.bestStreak, state.value.streak)
       state.value.stars += 1
@@ -122,8 +134,8 @@ export function useProgress() {
   }
 
   function finishLevel(game: GameId, level: number, passed: boolean) {
-    if (passed) {
-      const stats = state.value.stats[game]
+    const stats = state.value.stats[game]
+    if (passed && stats) {
       stats.clears += 1
       stats.bestLevel = Math.max(stats.bestLevel, level)
       state.value.stars += 2

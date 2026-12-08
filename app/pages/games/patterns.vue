@@ -42,7 +42,7 @@
         <span v-if="picked" :class="picked === current.answer ? 'text-accent' : 'text-danger'">{{ picked === current.answer ? 'Верно' : 'Почти' }}</span>
       </p>
 
-      <div class="mt-4 grid grid-cols-3 gap-3" :class="picked ? 'pointer-events-none' : ''">
+      <div class="mt-4 grid grid-cols-3 gap-3">
         <button
           v-for="option in current.options"
           :key="option"
@@ -69,7 +69,7 @@ const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()
 const sound = useSound()
 const { celebrate } = useCelebration()
-const { later, cancel } = useDelay()
+const { later, cancel, flush } = useDelay()
 
 const level = ref(1)
 const questions = ref<PatternQuestion[]>([])
@@ -106,7 +106,11 @@ function startLevel(nextLevel: number) {
 }
 
 function choose(option: AnimalId) {
-  if (!current.value || picked.value) return
+  if (!current.value) return
+  if (picked.value !== null) {
+    flush()
+    return
+  }
   picked.value = option
   const ok = option === current.value.answer
   if (ok) {

@@ -16,7 +16,7 @@
         <span>
           <span class="block text-2xl leading-tight">Как сказать?</span>
           <span class="mt-1 block text-lg text-mute">Посмотри на зверя и выбери слово</span>
-          <span class="mt-2 block h-5 text-sm text-faint">{{ played('word') ? 'Уже играл' : '' }}</span>
+          <span class="mt-2 block h-5 text-sm text-faint">{{ played('word') ? 'Это уже было' : '' }}</span>
         </span>
       </button>
       <button type="button" class="panel flex items-center gap-4 p-6 text-left" @click="begin('picture')">
@@ -24,7 +24,7 @@
         <span>
           <span class="block text-2xl leading-tight">Кто это?</span>
           <span class="mt-1 block text-lg text-mute">Прочитай слово и выбери зверя</span>
-          <span class="mt-2 block h-5 text-sm text-faint">{{ played('picture') ? 'Уже играл' : '' }}</span>
+          <span class="mt-2 block h-5 text-sm text-faint">{{ played('picture') ? 'Это уже было' : '' }}</span>
         </span>
       </button>
     </div>
@@ -62,7 +62,7 @@
         <span v-if="picked" :class="picked === current.animalId ? 'text-accent' : 'text-danger'">{{ picked === current.animalId ? 'Верно' : 'Почти' }}</span>
       </p>
 
-      <div v-if="mode === 'word'" class="grid gap-3" :class="picked ? 'pointer-events-none' : ''">
+      <div v-if="mode === 'word'" class="grid gap-3">
         <PressButton
           v-for="option in current.options"
           :key="option"
@@ -76,10 +76,7 @@
       <div
         v-else
         class="mx-auto grid w-full gap-3"
-        :class="[
-          picked ? 'pointer-events-none' : '',
-          current.options.length === 2 ? 'max-w-lg grid-cols-2' : 'grid-cols-3',
-        ]"
+        :class="current.options.length === 2 ? 'max-w-lg grid-cols-2' : 'grid-cols-3'"
       >
         <button
           v-for="option in current.options"
@@ -112,7 +109,7 @@ const roundSize = 5
 const { markPlayed, markGeorgianMode, answer, finishLevel, state } = useProgress()
 const sound = useSound()
 const { celebrate } = useCelebration()
-const { later, cancel } = useDelay()
+const { later, cancel, flush } = useDelay()
 
 const mode = ref<EnglishMode | null>(null)
 const level = ref(1)
@@ -168,7 +165,11 @@ function begin(kind: EnglishMode) {
 }
 
 function choose(option: AnimalId) {
-  if (!current.value || picked.value) return
+  if (!current.value) return
+  if (picked.value !== null) {
+    flush()
+    return
+  }
   picked.value = option
   const ok = option === current.value.animalId
   if (ok) {

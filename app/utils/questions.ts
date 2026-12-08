@@ -107,7 +107,7 @@ function oneMath(level: number): MathQuestion {
     right,
     answer,
     prompt: 'Сколько осталось?',
-    hint: `Съели ${right}`,
+    hint: `Съели ${apples(right)}`,
     options: numberOptions(answer, left),
   }
 }
@@ -463,8 +463,8 @@ function onePuzzle(level: number): ThinkQuestion {
     const total = baskets * each
     const answer = total - eaten
     return {
-      prompt: `В ${baskets} корзинах по ${apples(each)}. Съели ${apples(eaten)}. Сколько осталось?`,
-      hint: 'Сначала все яблоки, потом отними',
+      prompt: `В ${baskets} корзинах по ${apples(each)}. Потом съели ${apples(eaten)}. Сколько осталось?`,
+      hint: 'Сначала все яблоки, потом отними съеденные',
       display: '',
       answer,
       options: choiceTrio(answer, baskets * (each - eaten)),
@@ -476,7 +476,7 @@ function onePuzzle(level: number): ThinkQuestion {
     const answer = small * times + small
     return {
       prompt: `У лисёнка в ${times} раза больше яблок, чем у зайчика. У зайчика ${apples(small)}. Сколько яблок у обоих?`,
-      hint: 'Посчитай лисёнка и прибавь зайчика',
+      hint: 'Сначала яблоки лисёнка, потом прибавь яблоки зайчика',
       display: '',
       answer,
       options: choiceTrio(answer, small * times),
@@ -500,8 +500,8 @@ function onePuzzle(level: number): ThinkQuestion {
   const given = randInt(2, 4)
   const answer = friends * each - 2 * given
   return {
-    prompt: `${friends} зверя взяли по ${apples(each)}. Потом 2 зверя отдали по ${apples(given)}. Сколько яблок осталось у зверей?`,
-    hint: 'Отдали не все',
+    prompt: `${friends} зверя взяли по ${apples(each)}. Двое потом отдали по ${apples(given)}. Сколько яблок осталось у всех?`,
+    hint: 'Сначала сколько взяли, потом отними то, что отдали двое',
     display: '',
     answer,
     options: choiceTrio(answer, friends * each - given),
@@ -603,7 +603,7 @@ function oneTimes(level: number): ThinkQuestion {
     const trap = Math.floor(left / 10) * 10 * right + (left % 10)
     return {
       prompt: 'Сколько получится?',
-      hint: 'Умножь десятки и единицы',
+      hint: 'Умножь десятки и единицы отдельно, потом сложи',
       display: `${left} × ${right}`,
       answer,
       options: choiceTrio(answer, trap),
@@ -628,7 +628,7 @@ function oneDivide(level: number): ThinkQuestion {
     const answer = randInt(2, max)
     return {
       prompt: 'Сколько получится?',
-      hint: level <= 1 ? 'Какое число умножить' : 'Обратно таблице',
+      hint: level <= 1 ? 'Сколько раз второе число входит в первое' : 'Вспомни умножение',
       display: `${divisor * answer} ÷ ${divisor}`,
       answer,
       options: choiceTrio(answer, answer === max ? answer - 1 : answer + 1),
@@ -639,7 +639,7 @@ function oneDivide(level: number): ThinkQuestion {
     const answer = randInt(1, 4) * 10
     return {
       prompt: 'Сколько получится?',
-      hint: 'Не потеряй ноль',
+      hint: 'Ноль в ответе не пропадает',
       display: `${divisor * answer} ÷ ${divisor}`,
       answer,
       options: choiceTrio(answer, answer / 10),
@@ -650,7 +650,7 @@ function oneDivide(level: number): ThinkQuestion {
   const slipped = Math.floor((divisor * answer) / (divisor + 1))
   return {
     prompt: 'Сколько получится?',
-    hint: 'Подбери частное',
+    hint: 'Сколько раз второе число входит в первое',
     display: `${divisor * answer} ÷ ${divisor}`,
     answer,
     options: choiceTrio(answer, slipped > 0 && slipped !== answer ? slipped : answer + 1),
@@ -683,7 +683,7 @@ function addWithinTwenty(): ThinkQuestion {
   const answer = left + right
   return {
     prompt: 'Сколько получится?',
-    hint: 'Сложи до двадцати',
+    hint: 'Сложи оба числа',
     display: `${left} + ${right}`,
     answer,
     options: choiceTrio(answer, Math.abs(left - right)),
@@ -696,7 +696,7 @@ function subWithinTwenty(): ThinkQuestion {
   const answer = left - right
   return {
     prompt: 'Сколько получится?',
-    hint: 'Отними от числа',
+    hint: 'Отними второе число от первого',
     display: `${left} − ${right}`,
     answer,
     options: choiceTrio(answer, left + right),
@@ -711,7 +711,7 @@ function addWithCarry(): ThinkQuestion {
     const answer = left + right
     return {
       prompt: 'Сколько получится?',
-      hint: 'Единицы дают ещё десяток',
+      hint: 'Если единиц больше девяти, будет ещё десяток',
       display: `${left} + ${right}`,
       answer,
       options: choiceTrio(answer, answer - 10),
@@ -815,8 +815,8 @@ function oneParity(level: number): ParityQuestion {
     const left = randInt(2, 20)
     const right = randInt(2, 20)
     return {
-      prompt: 'Сумма чётная или нет?',
-      hint: 'Сложи и посмотри на конец',
+      prompt: 'Сумма чётная или нечётная?',
+      hint: 'Сложи и посмотри на последнюю цифру',
       display: `${left} + ${right}`,
       answer: parityOf(left + right),
     }
@@ -824,7 +824,7 @@ function oneParity(level: number): ParityQuestion {
   const span = level <= 1 ? [1, 10] : level === 2 ? [11, 30] : [21, 99]
   const value = randInt(span[0], span[1])
   return {
-    prompt: 'Какое это число?',
+    prompt: 'Это чётное или нечётное?',
     hint: 'Посмотри на последнюю цифру',
     display: String(value),
     answer: parityOf(value),

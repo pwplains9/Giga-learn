@@ -1,14 +1,20 @@
+let sharedAudio: AudioContext | null = null
+
 export function useSound() {
   const { state } = useProgress()
-  let context: AudioContext | null = null
 
   function audio(): AudioContext | null {
-    if (!import.meta.client || !state.value.sound) return null
-    const Ctx = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-    if (!Ctx) return null
-    if (!context) context = new Ctx()
-    if (context.state === 'suspended') void context.resume()
-    return context
+    try {
+      if (!import.meta.client || !state.value.sound) return null
+      const Ctx = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+      if (!Ctx) return null
+      if (!sharedAudio || sharedAudio.state === 'closed') sharedAudio = new Ctx()
+      if (sharedAudio.state !== 'running') void sharedAudio.resume().catch(() => {})
+      return sharedAudio
+    }
+    catch {
+      return null
+    }
   }
 
   function voice(
@@ -19,7 +25,7 @@ export function useSound() {
     bright: boolean,
   ) {
     const ctx = audio()
-    if (!ctx) return
+    if (!ctx || volume <= 0) return
     const start = ctx.currentTime + when
     const filter = ctx.createBiquadFilter()
     filter.type = 'lowpass'
@@ -73,65 +79,87 @@ export function useSound() {
     source.start(start)
   }
 
+  function safely(play: () => void) {
+    try {
+      play()
+    }
+    catch {
+      // A broken speaker must not freeze the round.
+    }
+  }
+
   function playCorrect() {
-    voice(659.25, 0, 0.16, 0.07, true)
-    voice(783.99, 0.09, 0.16, 0.07, true)
-    voice(1046.5, 0.18, 0.32, 0.06, true)
-    crackle(0.01, 0.035)
+    safely(() => {
+      voice(659.25, 0, 0.16, 0.07, true)
+      voice(783.99, 0.09, 0.16, 0.07, true)
+      voice(1046.5, 0.18, 0.32, 0.06, true)
+      crackle(0.01, 0.035)
+    })
   }
 
   function playWrong() {
-    voice(392, 0, 0.16, 0.045, false)
-    voice(311.13, 0.12, 0.24, 0.04, false)
+    safely(() => {
+      voice(392, 0, 0.16, 0.045, false)
+      voice(311.13, 0.12, 0.24, 0.04, false)
+    })
   }
 
   function playTap() {
-    voice(587.33, 0, 0.07, 0.035, true)
+    safely(() => {
+      voice(587.33, 0, 0.07, 0.035, true)
+    })
   }
 
   function playWin() {
-    const fanfare = [523.25, 659.25, 783.99, 1046.5]
-    fanfare.forEach((freq, index) => {
-      voice(freq, index * 0.12, 0.24, 0.075, true)
+    safely(() => {
+      const fanfare = [523.25, 659.25, 783.99, 1046.5]
+      fanfare.forEach((freq, index) => {
+        voice(freq, index * 0.12, 0.24, 0.075, true)
+      })
+      voice(1318.5, 0.52, 0.36, 0.05, true)
+      crackle(0.02, 0.09)
+      crackle(0.28, 0.08)
+      crackle(0.52, 0.11)
     })
-    voice(1318.5, 0.52, 0.36, 0.05, true)
-    crackle(0.02, 0.09)
-    crackle(0.28, 0.08)
-    crackle(0.52, 0.11)
   }
 
   function speak(text: string, lang = 'en-US') {
-    if (!import.meta.client || !state.value.sound) return
-    if (!('speechSynthesis' in window)) return
-    const utterance = new SpeechSynthesisUtterance(text)
-    utterance.lang = lang
-    utterance.rate = 0.82
-    const prefix = lang.slice(0, 2).toLowerCase()
-    const voiceName = window.speechSynthesis.getVoices().find(item => item.lang.toLowerCase().startsWith(prefix))
-    if (voiceName) utterance.voice = voiceName
-    window.speechSynthesis.cancel()
-    window.speechSynthesis.speak(utterance)
+    safely(() => {
+      if (!import.meta.client || !state.value.sound || !text) return
+      if (!('speechSynthesis' in window)) return
+      const synth = window.speechSynthesis
+      const utterance = new SpeechSynthesisUtterance(text)
+      utterance.lang = lang
+      utterance.rate = 0.82
+      const prefix = lang.slice(0, 2).toLowerCase()
+      const voiceName = synth.getVoices().find(item => item.lang.toLowerCase().startsWith(prefix))
+      if (voiceName) utterance.voice = voiceName
+      if (synth.speaking || synth.pending) synth.cancel()
+      synth.speak(utterance)
+    })
   }
 
   function playPop() {
-    const ctx = audio()
-    if (!ctx) return
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
-    const start = ctx.currentTime
-    osc.type = 'sine'
-    osc.frequency.setValueAtTime(640, start)
-    osc.frequency.exponentialRampToValueAtTime(180, start + 0.12)
-    gain.gain.setValueAtTime(0.07, start)
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.14)
-    osc.connect(gain)
-    gain.connect(ctx.destination)
-    osc.start(start)
-    osc.stop(start + 0.16)
+    safely(() => {
+      const ctx = audio()
+      if (!ctx) return
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      const start = ctx.currentTime
+      osc.type = 'sine'
+      osc.frequency.setValueAtTime(640, start)
+      osc.frequency.exponentialRampToValueAtTime(180, start + 0.12)
+      gain.gain.setValueAtTime(0.07, start)
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.14)
+      osc.connect(gain)
+      gain.connect(ctx.destination)
+      osc.start(start)
+      osc.stop(start + 0.16)
+    })
   }
 
   function playNote(freq: number) {
-    voice(freq, 0, 0.42, 0.07, true)
+    safely(() => voice(freq, 0, 0.42, 0.07, true))
   }
 
   return { playCorrect, playWrong, playTap, playWin, playPop, playNote, speak }

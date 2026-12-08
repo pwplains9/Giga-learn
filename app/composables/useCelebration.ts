@@ -64,7 +64,9 @@ export function useCelebration() {
   const bursts = useState<Burst[]>('celebration', () => [])
 
   function celebrate(kind: Cheer) {
-    if (!import.meta.client || !allowMotion()) return
+    if (!import.meta.client) return
+    try {
+    if (!allowMotion()) return
     const id = ++sequence
     const pieces = kind === 'win'
       ? [
@@ -83,6 +85,10 @@ export function useCelebration() {
     window.setTimeout(() => {
       bursts.value = bursts.value.filter(item => item.id !== id)
     }, kind === 'win' ? 1700 : 1200)
+    }
+    catch {
+      // The salute must not stop the next screen.
+    }
   }
 
   return { bursts, celebrate }

@@ -1,6 +1,6 @@
 <template>
   <GameShell
-    title="Кто больше?"
+    title="Кто крупнее?"
     :kicker="kicker"
     :step="phase === 'play' ? index + 1 : roundSize"
     :total="roundSize"
@@ -24,10 +24,10 @@
     <template v-else-if="current">
       <section class="panel p-6 text-center">
         <h2 class="font-display text-[2rem] leading-none">
-          Кто больше?
+          Кто крупнее?
         </h2>
-        <p class="mt-2 h-8 text-lg leading-8 text-mute">
-          Кто из них крупнее
+        <p class="mt-2 min-h-8 text-lg leading-8 text-mute">
+          Выбери того, кто крупнее
         </p>
       </section>
 
@@ -35,7 +35,7 @@
         <span v-if="picked" :class="picked === current.answer ? 'text-accent' : 'text-danger'">{{ picked === current.answer ? 'Верно' : 'Почти' }}</span>
       </p>
 
-      <div class="grid grid-cols-2 gap-3" :class="picked ? 'pointer-events-none' : ''">
+      <div class="grid grid-cols-2 gap-3">
         <button
           v-for="side in sides"
           :key="side"
@@ -62,7 +62,7 @@ const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()
 const sound = useSound()
 const { celebrate } = useCelebration()
-const { later, cancel } = useDelay()
+const { later, cancel, flush } = useDelay()
 
 const level = ref(1)
 const questions = ref<SizeQuestion[]>([])
@@ -100,7 +100,11 @@ function startLevel(nextLevel: number) {
 }
 
 function choose(side: AnimalId) {
-  if (!current.value || picked.value) return
+  if (!current.value) return
+  if (picked.value !== null) {
+    flush()
+    return
+  }
   picked.value = side
   const ok = side === current.value.answer
   if (ok) {

@@ -16,6 +16,7 @@
 
   button,
   a {
+    touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -156,6 +157,7 @@
     overflow: hidden;
     border: 3px solid #e7c98a;
     border-radius: 16px;
+    pointer-events: none;
     backface-visibility: hidden;
   }
 

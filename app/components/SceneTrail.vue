@@ -34,7 +34,7 @@
         <p v-if="current.display" class="mt-3 text-3xl tabular-nums leading-none">
           {{ current.display }}
         </p>
-        <p class="mt-3 h-8 text-lg leading-8 text-mute">
+        <p class="mt-3 min-h-8 text-lg leading-8 text-mute">
           {{ current.hint }}
         </p>
       </section>
@@ -43,7 +43,7 @@
         <span v-if="picked !== null" :class="picked === current.answer ? 'text-accent' : 'text-danger'">{{ picked === current.answer ? 'Верно' : 'Почти' }}</span>
       </p>
 
-      <div class="grid grid-cols-3 gap-3" :class="picked !== null ? 'pointer-events-none' : ''">
+      <div class="grid grid-cols-3 gap-3">
         <PressButton
           v-for="option in current.options"
           :key="option"
@@ -76,7 +76,7 @@ const maxLevel = computed(() => props.levelNames.length)
 const { markPlayed, answer, finishLevel, state } = useProgress()
 const sound = useSound()
 const { celebrate } = useCelebration()
-const { later, cancel } = useDelay()
+const { later, cancel, flush } = useDelay()
 
 const level = ref(1)
 const questions = ref<SceneQuestion[]>([])
@@ -113,7 +113,11 @@ function startLevel(nextLevel: number) {
 }
 
 function choose(option: number) {
-  if (!current.value || picked.value !== null) return
+  if (!current.value) return
+  if (picked.value !== null) {
+    flush()
+    return
+  }
   picked.value = option
   const ok = option === current.value.answer
   if (ok) {

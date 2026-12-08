@@ -26,8 +26,8 @@
         <h2 class="font-display text-[2rem] leading-none">
           С какой буквы?
         </h2>
-        <p class="mt-2 h-8 text-lg leading-8 text-mute">
-          Первая буква имени
+        <p class="mt-2 min-h-8 text-lg leading-8 text-mute">
+          Первая буква слова
         </p>
         <img
           :src="animal.src"
@@ -42,7 +42,7 @@
 
       <div
         class="grid gap-3"
-        :class="[current.options.length === 2 ? 'mx-auto max-w-lg grid-cols-2' : 'grid-cols-3', picked ? 'pointer-events-none' : '']"
+        :class="current.options.length === 2 ? 'mx-auto max-w-lg grid-cols-2' : 'grid-cols-3'"
       >
         <PressButton
           v-for="option in current.options"
@@ -68,7 +68,7 @@ const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()
 const sound = useSound()
 const { celebrate } = useCelebration()
-const { later, cancel } = useDelay()
+const { later, cancel, flush } = useDelay()
 
 const level = ref(1)
 const questions = ref<LetterQuestion[]>([])
@@ -106,7 +106,11 @@ function startLevel(nextLevel: number) {
 }
 
 function choose(option: string) {
-  if (!current.value || picked.value) return
+  if (!current.value) return
+  if (picked.value !== null) {
+    flush()
+    return
+  }
   picked.value = option
   const ok = option === current.value.answer
   if (ok) {

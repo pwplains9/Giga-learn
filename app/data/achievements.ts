@@ -27,7 +27,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'streak-5',
-    title: 'Пятёрочка',
+    title: 'Пять подряд',
     hint: 'Ответь верно 5 раз подряд',
     tone: 'coral',
     test: state => state.bestStreak >= 5,
@@ -104,15 +104,15 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'more-clear',
-    title: 'Зоркие кучки',
-    hint: 'Пройди уровень сравнения',
+    title: 'Где больше',
+    hint: 'Пройди уровень сравнения кучек',
     tone: 'sun',
     test: state => state.stats.more.bestLevel >= 1,
   },
   {
     id: 'missing-clear',
-    title: 'Числовой след',
-    hint: 'Пройди уровень с пропуском',
+    title: 'Пропуск в ряду',
+    hint: 'Пройди уровень с пропущенным числом',
     tone: 'coral',
     test: state => state.stats.missing.bestLevel >= 1,
   },
@@ -125,8 +125,8 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'sizes-clear',
-    title: 'Кто выше',
-    hint: 'Пройди уровень роста',
+    title: 'Кто крупнее',
+    hint: 'Пройди уровень, где сравнивают зверей',
     tone: 'sky',
     test: state => state.stats.sizes.bestLevel >= 1,
   },
@@ -154,7 +154,7 @@ export const achievements: Achievement[] = [
   {
     id: 'parity-clear',
     title: 'Чёт и нечёт',
-    hint: 'Пройди уровень чётности',
+    hint: 'Пройди уровень чёт и нечёт',
     tone: 'leaf',
     test: state => state.stats.parity.bestLevel >= 1,
   },
@@ -174,7 +174,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'puzzle-clear',
-    title: 'Думатель',
+    title: 'Смекалка',
     hint: 'Пройди задачку',
     tone: 'leaf',
     test: state => state.stats.puzzle.bestLevel >= 1,
@@ -209,7 +209,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'stars-40',
-    title: 'Лесная полка',
+    title: 'Сорок звёзд',
     hint: 'Собери 40 звёзд',
     tone: 'sun',
     test: state => state.stars >= 40,

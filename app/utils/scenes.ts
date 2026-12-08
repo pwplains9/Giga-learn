@@ -107,7 +107,7 @@ function oneStroll(level: number): SceneQuestion {
   const answer = woke + later
   return {
     prompt: `Рики проснулся в ${noun(woke, 'час', 'часа', 'часов')} и вышел через ${noun(later, 'час', 'часа', 'часов')}. Который час?`,
-    hint: 'Прибавь часы к утру',
+    hint: 'Прибавь часы к времени, когда Рики проснулся',
     display: `${woke} + ${later}`,
     answer,
     options: trio(answer, woke),
@@ -120,8 +120,8 @@ function oneChores(level: number): SceneQuestion {
     const wait = randInt(1, Math.min(3, 12 - now))
     const answer = now + wait
     return {
-      prompt: `Сейчас ${noun(now, 'час', 'часа', 'часов')}. Через ${noun(wait, 'час', 'часа', 'часов')} который час?`,
-      hint: 'Прибавь часы к сейчас',
+      prompt: `Сейчас ${noun(now, 'час', 'часа', 'часов')}. Который час будет через ${noun(wait, 'час', 'часа', 'часов')}?`,
+      hint: 'Прибавь эти часы к тому, который сейчас',
       display: `${now} + ${wait}`,
       answer,
       options: trio(answer, now),
@@ -168,7 +168,7 @@ function oneChores(level: number): SceneQuestion {
     const each = randInt(2, 5)
     const answer = baskets * each
     return {
-      prompt: `${noun(baskets, 'корзина', 'корзины', 'корзин')}, в каждой по ${noun(each, 'яблоко', 'яблока', 'яблок')}. Сколько яблок?`,
+      prompt: `Есть ${noun(baskets, 'корзина', 'корзины', 'корзин')}. В каждой по ${noun(each, 'яблоко', 'яблока', 'яблок')}. Сколько яблок всего?`,
       hint: 'Умножь корзины на яблоки',
       display: `${baskets} × ${each}`,
       answer,
@@ -179,7 +179,7 @@ function oneChores(level: number): SceneQuestion {
   const width = randInt(2, 5)
   const answer = 2 * (length + width)
   return {
-    prompt: `Клумба ${length} м в длину и ${width} м в ширину. Сколько метров забора по краю?`,
+    prompt: `Клумба длиной ${length} м и шириной ${width} м. Сколько метров забора вокруг?`,
     hint: 'Сложи стороны и умножь на 2',
     display: `(${length} + ${width}) × 2`,
     answer,
@@ -215,7 +215,7 @@ function oneMeadow(level: number): SceneQuestion {
     const extra = [15, 20, 30][randInt(0, 2)]!
     const answer = 60 + extra
     return {
-      prompt: `Прошёл час и ещё ${extra} минут. Сколько минут всего?`,
+      prompt: `Прошёл один час и ещё ${extra} минут. Сколько это минут?`,
       hint: 'Час — это 60 минут',
       display: `60 + ${extra}`,
       answer,
@@ -241,8 +241,8 @@ function oneMeadow(level: number): SceneQuestion {
     if (width === length) width = length === 8 ? 3 : length + 1
     const perimeter = 2 * (length + width)
     return {
-      prompt: `Забор вокруг участка ${perimeter} м. Длина ${length} м. Какая ширина?`,
-      hint: 'Половина забора минус длина',
+      prompt: `Прямоугольный участок. Забор вокруг ${perimeter} м, длина ${length} м. Какая ширина?`,
+      hint: 'Половина всего забора минус длина',
       display: `${perimeter} ÷ 2 − ${length}`,
       answer: width,
       options: trio(width, length + width),
@@ -252,7 +252,7 @@ function oneMeadow(level: number): SceneQuestion {
     const pieces = [8, 12, 16, 20][randInt(0, 3)]!
     const answer = pieces / 4
     return {
-      prompt: `Пирог делят на ${pieces} кусков. Сколько кусков в четверти?`,
+      prompt: `Пирог делят на ${pieces} кусков. Сколько кусков в одной четверти?`,
       hint: 'Раздели на 4',
       display: `${pieces} ÷ 4`,
       answer,
@@ -263,7 +263,7 @@ function oneMeadow(level: number): SceneQuestion {
   const hours = randInt(2, 4)
   const answer = speed * hours
   return {
-    prompt: `Рики идёт ${noun(speed, 'километр', 'километра', 'километров')} в час и шёл ${noun(hours, 'час', 'часа', 'часов')}. Какой путь?`,
+    prompt: `Рики идёт ${noun(speed, 'километр', 'километра', 'километров')} в час. Он шёл ${noun(hours, 'час', 'часа', 'часов')}. Сколько километров он прошёл?`,
     hint: 'Скорость умножь на время',
     display: `${speed} × ${hours}`,
     answer,

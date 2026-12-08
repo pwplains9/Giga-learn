@@ -26,7 +26,7 @@
         <h2 class="font-display text-[2rem] leading-none">
           Где больше?
         </h2>
-        <p class="mt-2 h-8 text-lg leading-8 text-mute">
+        <p class="mt-2 min-h-8 text-lg leading-8 text-mute">
           Нажми на большую кучку
         </p>
       </section>
@@ -35,7 +35,7 @@
         <span v-if="picked" :class="picked === current.answer ? 'text-accent' : 'text-danger'">{{ picked === current.answer ? 'Верно' : 'Почти' }}</span>
       </p>
 
-      <div class="grid grid-cols-2 gap-3" :class="picked ? 'pointer-events-none' : ''">
+      <div class="grid grid-cols-2 gap-3">
         <button
           type="button"
           class="press min-h-40 px-3 py-4"
@@ -68,7 +68,7 @@ const roundSize = 5
 const { markPlayed, answer, finishLevel, state } = useProgress()
 const sound = useSound()
 const { celebrate } = useCelebration()
-const { later, cancel } = useDelay()
+const { later, cancel, flush } = useDelay()
 
 type Side = 'left' | 'right'
 
@@ -115,7 +115,11 @@ function startLevel(nextLevel: number) {
 }
 
 function choose(side: Side) {
-  if (!current.value || picked.value) return
+  if (!current.value) return
+  if (picked.value !== null) {
+    flush()
+    return
+  }
   picked.value = side
   const ok = side === current.value.answer
   if (ok) {
